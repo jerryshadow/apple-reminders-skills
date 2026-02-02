@@ -2,10 +2,10 @@
 
 <div align="center">
 
-![GitHub stars](https://img.shields.io/github/stars/jerryshadow/apple-reminders-skills?style=flat-square)
-![GitHub forks](https://img.shields.io/github/forks/jerryshadow/apple-reminders-skills?style=flat-square)
-![GitHub issues](https://img.shields.io/github/issues/jerryshadow/apple-reminders-skills?style=flat-square)
-![License](https://img.shields.io/github/license/jerryshadow/apple-reminders-skills?style=flat-square)
+![GitHub stars](https://img.shields.io/github/stars/apple-reminders-skills?style=flat-square)
+![GitHub forks](https://img.shields.io/github/forks/apple-reminders-skills?style=flat-square)
+![GitHub issues](https://img.shields.io/github/issues/apple-reminders-skills?style=flat-square)
+![License](https://img.shields.io/github/license/apple-reminders-skills?style=flat-square)
 
 **Enhanced Apple Reminders management for OpenClaw with Chinese list support**
 
@@ -28,11 +28,11 @@
 
 ## ✨ Features
 
-- 📋 **Category Management** - Support for custom reminder lists (Work, Life, Gaming, Couple, etc.)
+- 📋 **Category Management** - Support for custom reminder lists (Work, Life, Gaming, Personal, etc.)
 - ✅ **Task Management** - Create, complete, and delete reminders
 - 🔍 **Smart Filtering** - Filter by list and date
 - 📊 **Statistics View** - View reminder counts by category
-- 🇨�⃣ **Chinese Support** - Native Chinese list names and content
+- 🇨🇳 **Chinese Support** - Native Chinese list names and content
 
 ---
 
@@ -48,7 +48,7 @@
 
 ```bash
 # Clone this repository
-git clone https://github.com/jerryshadow/apple-reminders-skills.git
+git clone https://github.com/apple-reminders-skills/apple-reminders-skills.git
 cd apple-reminders-skills
 ```
 
@@ -72,10 +72,10 @@ remindctl authorize
 reminders list
 
 # List specific list
-reminders list --list 生活
-reminders list --list 公司事务
-reminders list --list game
-reminders list --list 咱俩的待办事项
+reminders list --list Personal
+reminders list --list Work
+reminders list --list Gaming
+reminders list --list Family
 
 # List pending only
 reminders list --pending
@@ -87,21 +87,21 @@ reminders list --today
 ### Create Reminders
 
 ```bash
-# Quick create (defaults to Life list)
+# Quick create (defaults to Personal list)
 reminders add "Buy groceries"
 
 # Specify list
-reminders add "Buy milk" --list 生活
-reminders add "Submit report" --list 公司事务
-reminders add "Complete quest" --list game
-reminders add "Weekend date" --list 咱俩的待办事项
+reminders add "Buy milk" --list Personal
+reminders add "Submit report" --list Work
+reminders add "Complete quest" --list Gaming
+reminders add "Family dinner" --list Family
 
 # Specify date
-reminders add "Meeting" --list 公司事务 --due tomorrow
-reminders add "Pay bills" --list 生活 --due 2024-12-01
+reminders add "Team meeting" --list Work --due tomorrow
+reminders add "Pay bills" --list Personal --due 2024-12-01
 
 # Advanced create
-reminders add "Buy milk and bread" --list 生活 --due "today 5pm"
+reminders add "Buy milk and bread" --list Personal --due "today 5pm"
 ```
 
 ### Complete Reminders
@@ -114,7 +114,7 @@ reminders complete 1
 reminders complete 1 2 3
 
 # Complete all in a list
-reminders complete --list 生活 --all
+reminders complete --list Personal --all
 ```
 
 ### Delete Reminders
@@ -127,7 +127,7 @@ reminders delete 1
 reminders delete 1 --force
 
 # Clean all completed in a list
-reminders clean --list 生活
+reminders clean --list Personal
 ```
 
 ### Statistics
@@ -138,11 +138,10 @@ reminders stats
 
 # Output example:
 # 📊 Statistics
-# Reminders: 2 (1 pending)
-# 公司事务: 5 (2 pending)
-# game: 3 (3 pending)
-# 咱俩的待办事项: 8 (5 pending)
-# 生活: 12 (8 pending)
+# Personal: 5 (3 pending)
+# Work: 8 (4 pending)
+# Gaming: 12 (12 pending)
+# Family: 3 (2 pending)
 ```
 
 ---
@@ -152,19 +151,19 @@ reminders stats
 | List Name | Purpose | Examples |
 |-----------|---------|----------|
 | **Reminders** | Uncategorized | Miscellaneous |
-| **公司事务** | Work | Project deadlines, meetings |
-| **game** | Gaming | Game tasks, events |
-| **咱俩的待办事项** | Couple | Dates, anniversaries |
-| **生活** | Daily life | Groceries, cooking, chores |
+| **Work** | Professional | Project deadlines, meetings |
+| **Gaming** | Gaming | Game tasks, events |
+| **Family** | Family | Dinners, activities |
+| **Personal** | Daily life | Groceries, cooking, chores |
 
 ### Aliases Supported
 
 | Category | Aliases |
 |----------|---------|
-| 生活 | life, living, daily |
-| 公司事务 | company, work |
-| game | game, gaming |
-| 咱俩的待办事项 | couple, love |
+| Personal | life, living, daily, personal |
+| Work | work, professional, company |
+| Gaming | game, gaming, games |
+| Family | family, home, couples |
 
 ---
 
